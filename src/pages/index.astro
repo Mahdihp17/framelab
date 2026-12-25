@@ -1,199 +1,270 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const games = [
-  { name: 'Rainbow Six Siege', short: 'R6', type: 'تاکتیکال شوتر', tag: 'تنظیمات رقابتی', tone: 'violet', href: '#guides' },
-  { name: 'Cyberpunk 2077', short: 'CP', type: 'جهان‌باز / RPG', tag: 'FPS و گرافیک', tone: 'amber', href: '#guides' },
-  { name: 'Counter-Strike 2', short: 'CS2', type: 'شوتر رقابتی', tag: 'Latency و FPS', tone: 'steel', href: '#guides' },
-  { name: 'VALORANT', short: 'V', type: 'شوتر تاکتیکی', tag: 'سیستم سبک', tone: 'rose', href: '#guides' },
-  { name: 'Fortnite', short: 'FN', type: 'بتل رویال', tag: 'Performance Mode', tone: 'blue', href: '#guides' },
-  { name: 'Call of Duty', short: 'COD', type: 'اکشن / شوتر', tag: 'رفع استاتر', tone: 'green', href: '#guides' },
+const mainServices = [
+  {
+    id: 'mods',
+    number: '01',
+    eyebrow: 'GAME MODS',
+    title: 'مادهای کاربردی بازی‌ها',
+    description: 'مادهای گرافیکی، بهبود گیم‌پلی و اصلاح باگ را با توضیح سازگاری و منبع دانلود بشناس.',
+    link: '#mods-library',
+    action: 'رفتن به بخش مادها',
+    icon: '✳',
+    className: 'service-mods',
+    tags: ['گرافیک', 'گیم‌پلی', 'رفع باگ'],
+  },
+  {
+    id: 'optimization',
+    number: '02',
+    eyebrow: 'PC OPTIMIZATION',
+    title: 'بهینه‌سازی PC و افزایش FPS',
+    description: 'تنظیمات ویندوز، کارت گرافیک و بازی برای سیستم‌های ضعیف و متوسط؛ بدون ترفندهای بی‌پایه.',
+    link: '#optimization',
+    action: 'مشاهده راهنماهای بهینه‌سازی',
+    icon: '⌁',
+    className: 'service-optimize',
+    tags: ['Windows', 'NVIDIA / AMD', 'FPS'],
+  },
+  {
+    id: 'errors',
+    number: '03',
+    eyebrow: 'ERROR FIX CENTER',
+    title: 'مرکز رفع خطاهای بازی و ویندوز',
+    description: 'از خطاهای DLL و DirectX تا کرش بازی، لانچرها و نصب ناقص؛ مرحله‌به‌مرحله عیب‌یابی کن.',
+    link: '#error-center',
+    action: 'پیدا کردن راه‌حل خطا',
+    icon: '⌘',
+    className: 'service-errors',
+    tags: ['DLL', 'DirectX', 'Crash'],
+  },
+  {
+    id: 'community',
+    number: '04',
+    eyebrow: 'GAMER COMMUNITY',
+    title: 'کامیونیتی و پرسش‌وپاسخ گیمرها',
+    description: 'مشکلت را مطرح کن، تجربه بقیه را بخوان و برای پیدا کردن راه‌حل به هم کمک کنید.',
+    link: 'https://github.com/Mahdihp17/framelab/discussions',
+    action: 'ورود به گفت‌وگوها',
+    icon: '◉',
+    className: 'service-community',
+    tags: ['سؤال و جواب', 'تجربه گیمرها', 'راهنمایی'],
+  },
 ];
 
-const guides = [
-  { category: 'بهینه‌سازی', time: '۸ دقیقه مطالعه', title: 'چطور استاتر و افت فریم ناگهانی را در بازی‌ها کم کنیم؟', desc: 'از تنظیمات ویندوز و درایور تا بررسی مصرف رم و VRAM؛ یک مسیر عیب‌یابی مرحله‌ای.', number: '01', tone: 'guide-purple' },
-  { category: 'تنظیمات گرافیکی', time: '۶ دقیقه مطالعه', title: 'کدام تنظیمات گرافیکی بیشترین تأثیر را روی FPS دارند؟', desc: 'تفاوت گزینه‌های سنگین گرافیکی را بشناسید و کیفیت تصویر را هوشمندانه تنظیم کنید.', number: '02', tone: 'guide-blue' },
-  { category: 'ویندوز و درایور', time: '۵ دقیقه مطالعه', title: 'قبل از نصب درایور جدید کارت گرافیک چه چیزهایی را بررسی کنیم؟', desc: 'نسخه مناسب، روش نصب تمیز و نکاتی که جلوی دردسرهای رایج را می‌گیرند.', number: '03', tone: 'guide-orange' },
+const mods = [
+  { game: 'Cyberpunk 2077', type: 'گرافیک و عملکرد', short: 'CP', tone: 'mod-cyber', description: 'مادهای تصویری و تنظیمات تکمیلی برای Night City' },
+  { game: 'The Elder Scrolls V: Skyrim', type: 'گرافیک و گیم‌پلی', short: 'SK', tone: 'mod-skyrim', description: 'بهبود بافت‌ها، نورپردازی و تجربه بازی' },
+  { game: 'Fallout 4', type: 'رفع باگ و کیفیت تجربه', short: 'F4', tone: 'mod-fallout', description: 'اصلاح مشکلات و ارتقای تجربه بازی' },
 ];
 
-const fixes = [
-  { code: 'DLL', title: 'خطاهای فایل DLL', desc: 'وقتی بازی به‌خاطر یک فایل سیستمی یا کتابخانه ناقص اجرا نمی‌شود.' },
-  { code: 'DX', title: 'خطاهای DirectX', desc: 'بررسی پیش‌نیازها و خطاهای گرافیکی هنگام اجرای بازی.' },
-  { code: 'CRASH', title: 'کرش و بسته‌شدن ناگهانی', desc: 'پیداکردن علت کرش با بررسی لاگ، درایور و تنظیمات.' },
+const optimizationTopics = [
+  { number: '01', title: 'تنظیمات ویندوز', description: 'بررسی برنامه‌های پس‌زمینه، Power Plan، Game Mode و تنظیمات مرتبط با بازی.' },
+  { number: '02', title: 'تنظیمات کارت گرافیک', description: 'راهنمای NVIDIA و AMD برای تعادل بهتر بین کیفیت تصویر و عملکرد.' },
+  { number: '03', title: 'سیستم‌های ضعیف و متوسط', description: 'تنظیمات گرافیکی سبک‌تر، مصرف RAM و VRAM و کاهش استاتر.' },
+  { number: '04', title: 'عیب‌یابی افت فریم', description: 'تشخیص گلوگاه CPU، GPU، حافظه و دمای قطعات پیش از تغییر تنظیمات.' },
 ];
+
+const errorTopics = [
+  { code: 'DLL', title: 'خطاهای فایل DLL', detail: 'فایل‌های گم‌شده یا کتابخانه‌های موردنیاز بازی' },
+  { code: 'DX', title: 'DirectX و Runtime', detail: 'خطاهای گرافیکی و پیش‌نیازهای اجرای بازی' },
+  { code: 'VC++', title: 'Microsoft Visual C++', detail: 'خطاهای مربوط به Runtime و بسته‌های نصب' },
+  { code: 'EAC', title: 'Anti-Cheat و لانچرها', detail: 'مشکلات اجرا، شناسایی و اتصال به لانچر' },
+  { code: 'CRASH', title: 'کرش و بسته‌شدن بازی', detail: 'بررسی علت خروج ناگهانی و خطاهای زمان اجرا' },
+  { code: 'SETUP', title: 'نصب و آپدیت بازی', detail: 'خطاهای نصب، فایل‌های ناقص و به‌روزرسانی' },
+];
+
+const communityUrl = 'https://github.com/Mahdihp17/framelab/discussions';
+const coffeeBedeUrl = 'https://www.coffeebede.com/';
 ---
 
 <BaseLayout>
-  <div class="site-shell">
-    <div class="topline">
-      <div class="container topline-inner">
-        <span class="topline-note"><span class="pulse-dot"></span> راهنمای فنی برای تجربه بهتر بازی روی PC</span>
-        <span class="topline-right">دانش فنی، بدون شلوغ‌کاری و ابزارهای مشکوک</span>
+  <div class="site-shell" id="top">
+    <div class="announcement-bar">
+      <div class="container announcement-inner">
+        <span><i class="status-dot"></i> مرجع فارسی ابزار و راهنمای گیمرهای PC</span>
+        <span class="announcement-side">راهنمای روشن، بدون وعده‌های غیرواقعی</span>
       </div>
     </div>
 
     <header class="site-header">
-      <div class="container nav-wrap">
-        <a class="brand" href="#home" aria-label="FrameLab، صفحه اصلی">
-          <span class="brand-mark"><span></span><span></span><span></span></span>
-          <span class="brand-copy"><strong>FRAME<span>LAB</span></strong><small>PLAY SMARTER</small></span>
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="FrameLab خانه">
+          <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+          <span class="brand-text"><strong>FRAME<span>LAB</span></strong><small>PLAY SMARTER</small></span>
         </a>
-
-        <nav class="main-nav" aria-label="ناوبری اصلی">
-          <a class="active" href="#home">خانه</a>
-          <a href="#games">بازی‌ها</a>
-          <a href="#guides">راهنماها</a>
-          <a href="#fixes">رفع خطا</a>
-          <a href="#about">درباره ما</a>
+        <nav class="main-nav" aria-label="منوی اصلی">
+          <a href="#mods-library">ماد بازی‌ها</a>
+          <a href="#optimization">بهینه‌سازی PC</a>
+          <a href="#error-center">رفع خطا</a>
+          <a href="#community">کامیونیتی</a>
         </nav>
-
-        <a class="header-cta" href="#games">پیدا کردن بازی <span aria-hidden="true">↗</span></a>
-        <a class="mobile-menu" href="#quick-links" aria-label="رفتن به دسته‌بندی‌ها"><span></span><span></span></a>
+        <a class="header-support" href="#support">حمایت از پروژه <span aria-hidden="true">♡</span></a>
+        <a class="mobile-nav-link" href="#main-services" aria-label="رفتن به بخش‌های سایت"><span></span><span></span><span></span></a>
       </div>
     </header>
 
-    <main id="home">
+    <main>
       <section class="hero-section">
-        <div class="hero-glow hero-glow-one"></div>
-        <div class="hero-glow hero-glow-two"></div>
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-line"></span> GAME CONFIG & PERFORMANCE HUB <span class="eyebrow-dot"></span></div>
-            <h1>فریم بیشتر.<br /><span>دردسر کمتر.</span><br />بازی بهتر.</h1>
-            <p class="hero-description">تنظیمات بهینه، راه‌حل خطاها و راهنماهای فنی بازی‌ها؛ همه‌چیز یک‌جا، ساده و قابل‌فهم.</p>
-
-            <div class="hero-search" role="search" aria-label="جست‌وجو در FrameLab">
-              <span class="hero-search-icon" aria-hidden="true">⌕</span>
-              <span class="hero-search-placeholder">نام بازی، خطا یا موضوع موردنظرت رو جست‌وجو کن...</span>
-              <span class="hero-search-status">SOON</span>
-            </div>
-
+        <div class="hero-grid-lines" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+        <div class="container hero-layout">
+          <div class="hero-content">
+            <div class="hero-label"><span></span> GAME CONFIGURATION & OPTIMIZATION HUB</div>
+            <h1>بازی بهتر،<br /><em>با تنظیمات هوشمندتر.</em></h1>
+            <p class="hero-lead">مادهای کاربردی، راهنمای بهینه‌سازی کامپیوتر و راه‌حل خطاهای بازی‌ها؛ هر چیزی که برای تجربه بهتر بازی روی PC لازم داری، یک‌جا.</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#games">بازی‌ات رو پیدا کن <span aria-hidden="true">←</span></a>
-              <a class="button button-quiet" href="#guides"><span class="play-icon" aria-hidden="true">▷</span> مشاهده راهنماها</a>
+              <a class="button button-primary" href="#main-services">کشف بخش‌های FrameLab <span>←</span></a>
+              <a class="button button-secondary" href={communityUrl} target="_blank" rel="noreferrer">پرسیدن سؤال از گیمرها <span>↗</span></a>
             </div>
-
-            <div class="hero-proof">
-              <div class="proof-item"><span class="proof-icon">✓</span><span>راهنمای مرحله‌به‌مرحله</span></div>
-              <div class="proof-divider"></div>
-              <div class="proof-item"><span class="proof-icon">↗</span><span>لینک به منابع معتبر</span></div>
-              <div class="proof-divider"></div>
-              <div class="proof-item"><span class="proof-icon">⌘</span><span>مخصوص گیمرهای PC</span></div>
+            <div class="hero-trust-row">
+              <span><b>✓</b> راهنماهای مرحله‌به‌مرحله</span>
+              <span><b>✓</b> مناسب سیستم‌های مختلف</span>
+              <span><b>✓</b> لینک به منابع اصلی</span>
             </div>
           </div>
 
-          <div class="hero-visual" aria-label="نمای گرافیکی داشبورد عملکرد بازی">
-            <div class="visual-orbit orbit-a"></div>
-            <div class="visual-orbit orbit-b"></div>
-            <div class="visual-cross cross-a"></div>
-            <div class="visual-cross cross-b"></div>
-            <div class="performance-card">
-              <div class="performance-head">
-                <div><span class="mini-label">FRAME / 001</span><strong>PERFORMANCE<br />PROFILE</strong></div>
-                <span class="live-badge"><i></i> READY</span>
+          <div class="hero-visual" aria-label="نمای گرافیکی داشبورد عملکرد کامپیوتر">
+            <div class="visual-orbit orbit-outer"></div>
+            <div class="visual-orbit orbit-inner"></div>
+            <div class="visual-cross cross-one">+</div>
+            <div class="visual-cross cross-two">+</div>
+            <div class="system-card">
+              <div class="system-card-head">
+                <div><span class="system-overline">FRAMELAB / CONTROL</span><strong>PC PERFORMANCE<br />WORKSPACE</strong></div>
+                <span class="system-ready"><i></i> READY</span>
               </div>
-              <div class="performance-game">
-                <div class="game-monogram">R6</div>
-                <div class="performance-game-copy"><strong>RAINBOW SIX</strong><span>COMPETITIVE PRESET</span></div>
-                <span class="game-arrow">↗</span>
+              <div class="system-divider"></div>
+              <div class="system-metrics">
+                <div class="metric-block"><span>GPU PROFILE</span><strong>OPTIMIZED</strong></div>
+                <div class="metric-block"><span>GAME MODE</span><strong class="metric-cyan">BALANCED</strong></div>
               </div>
-              <div class="metric-row">
-                <div><span class="metric-label">FRAME RATE</span><strong>+<span>FPS</span></strong></div>
-                <div><span class="metric-label">SYSTEM</span><strong class="metric-stable">STABLE</strong></div>
-              </div>
-              <div class="chart-wrap">
-                <div class="chart-label"><span>PERFORMANCE TREND</span><span>OPTIMIZED</span></div>
-                <div class="chart-bars" aria-hidden="true">
-                  <i style="--bar: 32%"></i><i style="--bar: 46%"></i><i style="--bar: 39%"></i><i style="--bar: 58%"></i><i style="--bar: 51%"></i><i style="--bar: 70%"></i><i style="--bar: 63%"></i><i style="--bar: 83%"></i><i style="--bar: 76%"></i><i style="--bar: 94%"></i><i style="--bar: 87%"></i><i style="--bar: 100%"></i>
+              <div class="performance-graph">
+                <div class="graph-head"><span>PERFORMANCE PROFILE</span><span>PC / GAMING</span></div>
+                <div class="graph-bars" aria-hidden="true">
+                  <i style="--height:29%"></i><i style="--height:45%"></i><i style="--height:37%"></i><i style="--height:54%"></i><i style="--height:48%"></i><i style="--height:70%"></i><i style="--height:62%"></i><i style="--height:82%"></i><i style="--height:75%"></i><i style="--height:96%"></i><i style="--height:87%"></i><i style="--height:100%"></i>
                 </div>
               </div>
-              <div class="card-bottom"><span><i></i> PROFILE LOADED</span><span>FRAMELAB ENGINE</span></div>
+              <div class="system-card-foot"><span><i></i> KNOW YOUR SYSTEM</span><span>FL / 001</span></div>
             </div>
-            <div class="floating-chip chip-top"><span class="chip-icon">⌁</span><span><b>LESS STUTTER</b><small>روان‌تر بازی کن</small></span></div>
-            <div class="floating-chip chip-bottom"><span class="chip-icon chip-icon-purple">⚙</span><span><b>SMART SETTINGS</b><small>تنظیمات متناسب با سیستم</small></span></div>
-            <div class="visual-index">FL <span>—</span> 2026</div>
+            <div class="floating-note note-top"><span class="note-icon">⌁</span><span><b>SMART SETTINGS</b><small>تنظیمات متناسب با سیستم</small></span></div>
+            <div class="floating-note note-bottom"><span class="note-icon note-violet">⌘</span><span><b>ERROR? NO PROBLEM.</b><small>از تشخیص تا راه‌حل</small></span></div>
+            <div class="visual-caption">PLAY SMARTER <i>—</i> FRAME LAB</div>
           </div>
         </div>
-        <div class="hero-bottom-line"><span></span><span>SCROLL TO EXPLORE</span><span></span></div>
+        <div class="container hero-bottom"><span></span><small>SCROLL TO EXPLORE</small><span></span></div>
       </section>
 
-      <section class="quick-strip" id="quick-links" aria-label="دسته‌بندی خدمات">
-        <div class="container quick-strip-grid">
-          <a href="#games" class="quick-item"><span class="quick-icon">▦</span><span><strong>تنظیمات بازی</strong><small>پروفایل‌های گرافیکی و رقابتی</small></span><b>↗</b></a>
-          <a href="#guides" class="quick-item"><span class="quick-icon">⌁</span><span><strong>افزایش عملکرد</strong><small>FPS، لگ و استاتر</small></span><b>↗</b></a>
-          <a href="#fixes" class="quick-item"><span class="quick-icon">⌘</span><span><strong>رفع خطاها</strong><small>راه‌حل‌های ساده و دقیق</small></span><b>↗</b></a>
-          <a href="#mods" class="quick-item"><span class="quick-icon">✳</span><span><strong>مود و ابزار</strong><small>ابزارهای کاربردی و معتبر</small></span><b>↗</b></a>
-        </div>
-      </section>
-
-      <section class="section games-section" id="games">
+      <section class="service-overview section-pad" id="main-services">
         <div class="container">
           <div class="section-heading">
-            <div><div class="section-kicker">YOUR NEXT MOVE</div><h2>از کدوم بازی شروع کنیم؟</h2><p>بازی را انتخاب کن تا به تنظیمات، راهنماها و راه‌حل‌های مخصوص آن برسی.</p></div>
-            <a class="text-link" href="#guides">همه راهنماها <span>←</span></a>
+            <div><span class="section-eyebrow">WHAT YOU NEED, IN ONE PLACE</span><h2>از کجا شروع کنیم؟</h2><p>بخش موردنیازت را انتخاب کن و مستقیم سراغ راهنماها و منابع مرتبط برو.</p></div>
+            <span class="heading-index">01 <i>/</i> 04</span>
           </div>
-          <div class="games-grid">
-            {games.map((game, index) => (
-              <a class={`game-card game-${game.tone}`} href={game.href}>
-                <div class="game-card-top"><span class="game-index">0{index + 1}</span><span class="game-card-arrow">↗</span></div>
-                <div class="game-art"><span class="game-art-glow"></span><strong>{game.short}</strong><span class="art-lines"></span><span class="art-corner"></span></div>
-                <div class="game-card-info"><div><h3>{game.name}</h3><span>{game.type}</span></div><span class="game-tag">{game.tag}</span></div>
-              </a>
-            ))}
-          </div>
-          <div class="games-footnote"><span class="footnote-mark">+</span> بازی موردنظرت را پیدا نمی‌کنی؟ فهرست بازی‌ها به‌مرور کامل‌تر می‌شود.</div>
-        </div>
-      </section>
-
-      <section class="section guides-section" id="guides">
-        <div class="container">
-          <div class="section-heading section-heading-light">
-            <div><div class="section-kicker">KNOWLEDGE BASE</div><h2>قبل از اینکه بازی رو اجرا کنی، این‌ها رو بدون.</h2><p>راهنماهای کاربردی برای اینکه مشکل را بفهمی، نه اینکه فقط چند گزینه را شانسی تغییر بدهی.</p></div>
-            <a class="text-link" href="#fixes">رفتن به مرکز راهنما <span>←</span></a>
-          </div>
-          <div class="guides-grid">
-            {guides.map((guide) => (
-              <article class="guide-card">
-                <div class={`guide-art ${guide.tone}`}><span class="guide-number">{guide.number}</span><span class="guide-art-label">FRAME LAB / FIELD NOTES</span><span class="guide-shape"></span><span class="guide-art-cross">✳</span></div>
-                <div class="guide-content"><div class="guide-meta"><span>{guide.category}</span><span>{guide.time}</span></div><h3>{guide.title}</h3><p>{guide.desc}</p><a href="#fixes" class="guide-link">مطالعه راهنما <span>←</span></a></div>
+          <div class="service-grid">
+            {mainServices.map((service) => (
+              <article class={`service-card ${service.className}`}>
+                <div class="service-card-top"><span class="service-number">{service.number}</span><span class="service-icon">{service.icon}</span></div>
+                <span class="service-eyebrow">{service.eyebrow}</span>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+                <div class="service-tags">{service.tags.map((tag) => <span>{tag}</span>)}</div>
+                <a class="service-link" href={service.link} target={service.id === 'community' ? '_blank' : undefined} rel={service.id === 'community' ? 'noreferrer' : undefined}>{service.action}<b>←</b></a>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section class="section fixes-section" id="fixes">
-        <div class="container fixes-layout">
-          <div class="fixes-intro"><div class="section-kicker">TROUBLESHOOTING CENTER</div><h2>بازی اجرا نمی‌شه؟<br /><span>از اینجا شروع کن.</span></h2><p>خطاهای رایج را بر اساس نوع مشکل پیدا کن. هر راهنما باید علت احتمالی و مراحل بررسی را شفاف توضیح بدهد.</p><a class="button button-outline" href="#about">مشاهده همه راه‌حل‌ها <span>←</span></a></div>
-          <div class="fix-list">
-            {fixes.map((fix, index) => (
-              <a class="fix-row" href="#about"><span class="fix-code">{fix.code}</span><span class="fix-copy"><strong>{fix.title}</strong><small>{fix.desc}</small></span><span class="fix-number">0{index + 1}</span><span class="fix-arrow">↗</span></a>
+      <section class="mods-section section-pad" id="mods-library">
+        <div class="container">
+          <div class="section-heading">
+            <div><span class="section-eyebrow">MODS LIBRARY</span><h2>دنیای مادها را کشف کن.</h2><p>مادهای گرافیکی، اصلاحی و گیم‌پلی؛ با توضیح کاربرد، نسخه سازگار و لینک منبع اصلی.</p></div>
+            <a class="section-link" href={communityUrl} target="_blank" rel="noreferrer">درخواست معرفی یک ماد <span>←</span></a>
+          </div>
+          <div class="mods-grid">
+            {mods.map((mod, index) => (
+              <article class={`mod-card ${mod.tone}`}>
+                <div class="mod-art">
+                  <span class="mod-art-index">MOD / 0{index + 1}</span>
+                  <strong>{mod.short}</strong>
+                  <span class="mod-art-grid"></span>
+                  <span class="mod-art-orbit"></span>
+                </div>
+                <div class="mod-info"><span class="mod-type">{mod.type}</span><h3>{mod.game}</h3><p>{mod.description}</p><span class="coming-label">محتوا در حال آماده‌سازی</span></div>
+              </article>
+            ))}
+          </div>
+          <div class="content-note"><span>i</span><p>برای امنیت سیستم، مادها را فقط از منابع شناخته‌شده دریافت می‌کنیم و قبل از معرفی، نسخه بازی و سازگاری آن‌ها را مشخص خواهیم کرد.</p></div>
+        </div>
+      </section>
+
+      <section class="optimization-section section-pad" id="optimization">
+        <div class="container optimization-layout">
+          <div class="optimization-intro">
+            <span class="section-eyebrow">PC OPTIMIZATION LAB</span>
+            <h2>از سیستم خودت<br /><em>بیشتر استفاده کن.</em></h2>
+            <p>قرار نیست با چند تنظیم جادویی معجزه کنیم. اول محدودیت سیستم را بشناس، بعد تنظیماتی را تغییر بده که واقعاً روی تجربه بازی اثر دارند.</p>
+            <a class="button button-primary" href="#error-center">شروع از راهنمای عیب‌یابی <span>←</span></a>
+            <div class="optimization-stamp"><span>PC</span><small>LOW / MID<br />RANGE FRIENDLY</small></div>
+          </div>
+          <div class="optimization-list">
+            {optimizationTopics.map((topic) => (
+              <article class="optimization-row">
+                <span class="optimization-number">{topic.number}</span>
+                <span class="optimization-copy"><strong>{topic.title}</strong><small>{topic.description}</small></span>
+                <span class="row-arrow" aria-hidden="true">↗</span>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section class="section mods-section" id="mods">
-        <div class="container mods-panel">
-          <div class="mods-icon">✳</div>
-          <div class="mods-copy"><div class="section-kicker">TOOLS THAT MAKE SENSE</div><h2>ابزار خوب، نه نرم‌افزارهای معجزه‌گر.</h2><p>مودها و ابزارهایی را معرفی می‌کنیم که کاربردشان مشخص است، منبع دانلودشان معتبر است و محدودیت‌ها و ریسک‌هایشان هم گفته می‌شود.</p></div>
-          <a class="button button-primary" href="#about">آشنایی با ابزارها <span>←</span></a>
-          <div class="mods-decoration">TOOLS<br />& MODS</div>
+      <section class="error-section section-pad" id="error-center">
+        <div class="container">
+          <div class="section-heading section-heading-light">
+            <div><span class="section-eyebrow">WINDOWS & GAME ERROR CENTER</span><h2>با ارور بازی روبه‌رو شدی؟</h2><p>نوع مشکل را پیدا کن؛ راهنماها علت‌های احتمالی و مراحل امن بررسی را توضیح می‌دهند.</p></div>
+            <span class="heading-index">02 <i>/</i> 04</span>
+          </div>
+          <div class="error-grid">
+            {errorTopics.map((topic, index) => (
+              <article class="error-card">
+                <span class="error-card-top"><b>{topic.code}</b><small>0{index + 1}</small></span>
+                <strong>{topic.title}</strong>
+                <span class="error-detail">{topic.detail}</span>
+                <span class="error-arrow">راهنما به‌زودی <b>↗</b></span>
+              </article>
+            ))}
+          </div>
+          <div class="error-footer-note"><span>!</span> پیش از دانلود فایل DLL یا ابزارهای ناشناس، علت خطا را بررسی کن. فایل‌های سیستمی را از سایت‌های نامعتبر دریافت نکن.</div>
         </div>
       </section>
 
-      <section class="about-section" id="about">
-        <div class="container about-row"><div><div class="section-kicker">BUILT FOR PLAYERS</div><h2>کمتر حدس بزن.<br /><span>بیشتر یاد بگیر.</span></h2></div><p>FrameLab یک مرجع مستقل برای تنظیمات و عیب‌یابی بازی‌های PC است. هدف ما توصیه‌های قابل‌فهم، منابع قابل‌پیگیری و راهکارهایی است که قبل از اجرا، دلیلشان را بدانی.</p><a href="#home" class="back-top">بازگشت به بالا <span>↑</span></a></div>
+      <section class="community-section section-pad" id="community">
+        <div class="container community-panel">
+          <div class="community-art" aria-hidden="true"><span class="chat-bubble bubble-a">?</span><span class="chat-bubble bubble-b">!</span><span class="chat-orbit"></span><span class="chat-core">FL</span></div>
+          <div class="community-copy"><span class="section-eyebrow">GAMERS HELP GAMERS</span><h2>مشکل داری؟<br /><em>تنها حلش نکن.</em></h2><p>در بخش گفت‌وگوها سؤال بپرس، تجربه‌ات را به اشتراک بگذار و از پاسخ بقیه گیمرها استفاده کن. برای شروع، کامیونیتی FrameLab از GitHub Discussions استفاده می‌کند.</p><div class="community-actions"><a class="button button-primary" href={communityUrl} target="_blank" rel="noreferrer">ورود به کامیونیتی <span>↗</span></a><span class="community-caption">برای ثبت سؤال و پاسخ، حساب GitHub لازم است.</span></div></div>
+        </div>
+      </section>
+
+      <section class="support-section" id="support">
+        <div class="container support-panel">
+          <div class="support-cup" aria-hidden="true">☕</div>
+          <div class="support-copy"><span class="section-eyebrow">SUPPORT INDEPENDENT WORK</span><h2>کمک کن FrameLab بهتر و کامل‌تر بشه.</h2><p>تولید راهنماهای دقیق، بررسی مادها و نگهداری این مرجع زمان می‌برد. حمایت داوطلبانه تو به ادامه و گسترش این پروژه کمک می‌کند.</p></div>
+          <div class="support-action"><span class="support-coming">لینک اختصاصی در حال آماده‌سازی</span><a class="support-platform-link" href={coffeeBedeUrl} target="_blank" rel="noreferrer">آشنایی با کافی‌بده <span>↗</span></a></div>
+          <span class="support-decoration" aria-hidden="true">THANK<br />YOU</span>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-main">
-        <a class="brand footer-brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-copy"><strong>FRAME<span>LAB</span></strong><small>PLAY SMARTER</small></span></a>
-        <p>راهنمای بهتر بازی‌کردن، با تنظیمات آگاهانه‌تر.</p>
-        <div class="footer-links"><a href="#games">بازی‌ها</a><a href="#guides">راهنماها</a><a href="#fixes">رفع خطا</a><a href="#about">درباره ما</a></div>
+      <div class="container footer-top">
+        <a class="brand footer-brand" href="#top"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><b></b></span><span class="brand-text"><strong>FRAME<span>LAB</span></strong><small>PLAY SMARTER</small></span></a>
+        <p>مرجع فارسی برای بهینه‌سازی، مادها و عیب‌یابی بازی‌های PC.</p>
+        <div class="footer-nav"><a href="#mods-library">مادها</a><a href="#optimization">بهینه‌سازی</a><a href="#error-center">رفع خطا</a><a href="#community">کامیونیتی</a><a href="#support">حمایت مالی</a></div>
       </div>
-      <div class="container footer-bottom"><span>© 2026 FrameLab — تمام حقوق محفوظ است.</span><span>MADE FOR THE PC GAMING COMMUNITY</span></div>
+      <div class="container footer-bottom"><span>© 2026 FrameLab — تمام حقوق محفوظ است.</span><a href="#top">بازگشت به بالای صفحه ↑</a><span>BUILT FOR PC GAMERS</span></div>
     </footer>
   </div>
 </BaseLayout>

@@ -1,60 +1,32 @@
-# FrameLab — GitHub Pages starter
+# FrameLab — Homepage v2
 
-A Persian, RTL, responsive gaming optimization hub built with Astro and custom HTML/CSS. The site is statically generated and deployed to GitHub Pages through GitHub Actions.
+نسخه دوم صفحه اصلی FrameLab با Astro، HTML و CSS اختصاصی، راست‌چین و واکنش‌گرا.
 
-## Requirements
+## موارد جدید
 
-- Node.js 24 (Astro 7.5.3 requires Node.js 22.23.4 or newer)
-- npm
+- فونت Vazirmatn از Google Fonts
+- بخش مادهای بازی‌ها
+- بخش بهینه‌سازی PC برای سیستم‌های ضعیف و متوسط
+- مرکز دسته‌بندی خطاهای ویندوز و بازی
+- پیوند کامیونیتی به GitHub Discussions
+- بخش حمایت مالی با محل آماده اتصال به لینک اختصاصی CoffeeBede
+- تنظیم آماده GitHub Pages برای `Mahdihp17/framelab`
 
-## Run locally
+## انتشار نسخه جدید
 
-```bash
-npm install
-npm run dev
-```
+1. فایل ZIP را استخراج کنید.
+2. محتویات پوشه `framelab-starter` را داخل پوشه محلی `framelab` کپی کنید و فایل‌های موجود را جایگزین کنید.
+3. پوشه مخفی `.git` در پوشه محلی `framelab` را حذف یا جایگزین نکنید.
+4. در GitHub Desktop تغییرات را بررسی کنید.
+5. در Summary بنویسید `Redesign FrameLab homepage`.
+6. روی `Commit to main` و سپس `Push origin` کلیک کنید.
+7. در تب Actions وضعیت Deploy را بررسی کنید.
 
-Open the local address printed by Astro (normally `http://localhost:4321`).
+## نیازهای تکمیلی برای فعال‌شدن همه قابلیت‌ها
 
-## Build
+- برای کامیونیتی: در GitHub به Settings → General → Features بروید و Discussions را فعال کنید.
+- برای حمایت مالی: ابتدا در CoffeeBede حساب و صفحه اختصاصی FrameLab بسازید؛ سپس URL اختصاصی را جایگزین `coffeeBedeUrl` در `src/pages/index.astro` کنید و متن وضعیت «در حال آماده‌سازی» را نیز به دکمه حمایت تبدیل کنید.
 
-```bash
-npm run build
-npm run preview
-```
+## نکته فونت
 
-The production website is generated into `dist/`.
-
-## First GitHub deployment
-
-1. Create a **public** GitHub repository named `framelab`.
-2. In `astro.config.mjs`, replace `YOUR_GITHUB_USERNAME` with your GitHub username. Keep `base: '/framelab'` while the repository is named `framelab`.
-3. Push the project to the `main` branch.
-4. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
-5. Open the **Actions** tab and check the `Deploy FrameLab to GitHub Pages` workflow.
-6. After a successful deployment, the site will be available at `https://YOUR_GITHUB_USERNAME.github.io/framelab/`.
-
-If you instead name the repository `YOUR_GITHUB_USERNAME.github.io`, remove the `base` line from `astro.config.mjs`. The published URL will then be `https://YOUR_GITHUB_USERNAME.github.io/`.
-
-## Project structure
-
-```text
-.
-├── .github/workflows/deploy.yml
-├── public/
-├── src/
-│   ├── layouts/BaseLayout.astro
-│   ├── pages/index.astro
-│   └── styles/global.css
-├── astro.config.mjs
-├── package.json
-├── tsconfig.json
-└── README.md
-```
-
-## Notes
-
-- The first homepage is deliberately built with custom HTML and CSS. No UI framework or runtime API is required.
-- No external image, font, API, or JavaScript CDN is required. The site uses system-font fallbacks and CSS artwork, so the public page is self-contained.
-- The cards and search/discovery flow are starter UI. Their dedicated pages and client-side search will be added in later steps.
-- The visual game tiles are CSS artwork, not official game logos or game screenshots.
+فونت Vazirmatn از Google Fonts بارگذاری می‌شود. در نتیجه برای نمایش دقیق آن، مرورگر باید به Google Fonts دسترسی داشته باشد. در صورت نیاز می‌توان در مرحله بعد فونت را به‌صورت فایل محلی در `public/fonts` میزبانی کرد.
